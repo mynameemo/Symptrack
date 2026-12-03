@@ -5,6 +5,9 @@ services:
     name: symptrack
     runtime: docker
     plan: free
+    # Same region as the TiDB Cloud database (AWS eu-central-1), so database calls stay fast.
+    region: frankfurt
+    branch: render-deploy
     healthCheckPath: /up
     envVars:
       - key: APP_NAME
