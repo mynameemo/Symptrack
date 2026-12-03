@@ -7,6 +7,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Psr\Http\Message\StreamInterface;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
 /**
@@ -15,7 +17,7 @@ use Throwable;
  */
 class AssistantController extends Controller
 {
-    public function chat(Request $request, SiteKnowledge $knowledge): JsonResponse
+    public function chat(Request $request, SiteKnowledge $knowledge): JsonResponse|StreamedResponse
     {
         $data = $request->validate([
             'messages' => ['required', 'array', 'min:1', 'max:20'],
@@ -63,10 +65,12 @@ class AssistantController extends Controller
 
         foreach ($models as $model) {
             try {
+                // Stream the answer (server-sent events) so the visitor sees it word by word.
                 $response = Http::connectTimeout(5)
-                    ->timeout(15)
+                    ->timeout(45)
+                    ->withOptions(['stream' => true, 'read_timeout' => 20])
                     ->withHeaders(['x-goog-api-key' => config('services.gemini.key')])
-                    ->post("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", $payload);
+                    ->post("https://generativelanguage.googleapis.com/v1beta/models/{$model}:streamGenerateContent?alt=sse", $payload);
             } catch (Throwable $e) {
                 // Timeouts / network errors: try the next model.
                 Log::warning('Assistant: model request threw', ['model' => $model, 'message' => $e->getMessage()]);
@@ -74,13 +78,7 @@ class AssistantController extends Controller
             }
 
             if ($response->successful()) {
-                $reply = trim(collect($response->json('candidates.0.content.parts', []))->pluck('text')->implode(''));
-
-                if ($reply === '') {
-                    return $this->fail("Sorry, I couldn't come up with an answer to that. Could you rephrase it?", 502);
-                }
-
-                return response()->json(['success' => true, 'reply' => $reply]);
+                return $this->streamReply($response->toPsrResponse()->getBody(), $model);
             }
 
             // Overloaded, out of quota or a server error: fall through to the next model.
@@ -99,6 +97,80 @@ class AssistantController extends Controller
         return $rateLimited
             ? $this->fail("I'm getting a lot of questions right now. Please try again in a minute.", 429)
             : $this->fail('The assistant is busy right now. Please try again in a moment.', 503);
+    }
+
+    /**
+     * Relay Gemini's server-sent events to the browser as newline-delimited JSON:
+     * {"t":"text piece"} lines while the answer is written, then {"done":true} or {"error":"message"}.
+     */
+    protected function streamReply(StreamInterface $upstream, string $model): StreamedResponse
+    {
+        return response()->stream(function () use ($upstream, $model) {
+            // Send each piece immediately instead of waiting for PHP's output buffer to fill.
+            while (ob_get_level() > 0) {
+                ob_end_flush();
+            }
+
+            $emit = function (array $line) {
+                echo json_encode($line) . "\n";
+                flush();
+            };
+
+            $buffer = '';
+            $wroteText = false;
+
+            try {
+                while (! $upstream->eof()) {
+                    $buffer .= $upstream->read(1024);
+
+                    // SSE events are separated by a blank line; each has a "data: {json}" line.
+                    while (preg_match('/\r?\n\r?\n/', $buffer, $m, PREG_OFFSET_CAPTURE)) {
+                        $event = substr($buffer, 0, $m[0][1]);
+                        $buffer = substr($buffer, $m[0][1] + strlen($m[0][0]));
+
+                        foreach (preg_split('/\r?\n/', $event) as $line) {
+                            if (! str_starts_with($line, 'data:')) {
+                                continue;
+                            }
+                            $chunk = json_decode(trim(substr($line, 5)), true);
+
+                            if (isset($chunk['error'])) {
+                                Log::warning('Assistant: stream error', ['model' => $model, 'error' => $chunk['error']]);
+                                $emit(['error' => 'The assistant is busy right now. Please try again in a moment.']);
+
+                                return;
+                            }
+
+                            $text = collect($chunk['candidates'][0]['content']['parts'] ?? [])
+                                ->reject(fn ($part) => ! empty($part['thought']))
+                                ->pluck('text')
+                                ->implode('');
+
+                            if ($text !== '') {
+                                $wroteText = true;
+                                $emit(['t' => $text]);
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable $e) {
+                Log::warning('Assistant: stream interrupted', ['model' => $model, 'message' => $e->getMessage()]);
+                $emit(['error' => $wroteText
+                    ? 'The answer was cut off. Please try again.'
+                    : 'The assistant is busy right now. Please try again in a moment.']);
+
+                return;
+            }
+
+            $emit($wroteText
+                ? ['done' => true]
+                : ['error' => "Sorry, I couldn't come up with an answer to that. Could you rephrase it?"]);
+        }, 200, [
+            'Content-Type' => 'application/x-ndjson; charset=utf-8',
+            'Cache-Control' => 'no-cache, no-transform',
+            // Ask proxies (nginx-style, incl. Render's) not to hold the stream back.
+            'X-Accel-Buffering' => 'no',
+        ]);
     }
 
     protected function fail(string $message, int $status): JsonResponse

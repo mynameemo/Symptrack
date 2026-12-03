@@ -275,30 +275,68 @@
         const typing = bubble('assistant', '');
         typing.innerHTML = '<span class="st-ai-typing" aria-label="Assistant is typing"><span></span><span></span><span></span></span>';
 
-        try {
-            const res = await fetch(endpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
-                body: JSON.stringify({ messages: history.slice(-8) }),
-            });
-            const data = await res.json().catch(() => ({}));
-            typing.remove();
-
-            if (res.ok && data.success) {
-                history.push({ role: 'assistant', content: data.reply });
-                save();
-                bubble('assistant', data.reply);
-            } else {
-                // Drop the unanswered question so it isn't resent as context next time.
-                history.pop();
-                save();
-                bubble('error', data.message || (res.status === 419 ? 'Your session expired. Please refresh the page.' : 'Sorry, something went wrong. Please try again.'));
-            }
-        } catch (e) {
+        // Drop the unanswered question so it isn't resent as context next time.
+        const failed = message => {
             typing.remove();
             history.pop();
             save();
-            bubble('error', "I couldn't reach the server. Check your connection and try again.");
+            bubble('error', message);
+        };
+
+        try {
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/x-ndjson, application/json', 'X-CSRF-TOKEN': csrf },
+                body: JSON.stringify({ messages: history.slice(-8) }),
+            });
+
+            // Errors (limits, validation, nothing available) come back as plain JSON.
+            if (!(res.headers.get('Content-Type') || '').includes('ndjson') || !res.body) {
+                const data = await res.json().catch(() => ({}));
+                failed(data.message || (res.status === 419 ? 'Your session expired. Please refresh the page.' : 'Sorry, something went wrong. Please try again.'));
+                return;
+            }
+
+            // The answer streams in as JSON lines: {"t": "..."} pieces, then {"done": true} or {"error": "..."}.
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let pending = '', reply = '', error = null, done = false;
+
+            while (!done) {
+                const chunk = await reader.read();
+                if (chunk.done) { break; }
+                pending += decoder.decode(chunk.value, { stream: true });
+
+                let nl;
+                while ((nl = pending.indexOf('\n')) >= 0) {
+                    const line = pending.slice(0, nl).trim();
+                    pending = pending.slice(nl + 1);
+                    if (!line) { continue; }
+                    let msg;
+                    try { msg = JSON.parse(line); } catch (e) { continue; }
+
+                    if (msg.t) {
+                        reply += msg.t;
+                        typing.innerHTML = render(reply);
+                        body.scrollTop = body.scrollHeight;
+                    } else if (msg.error) {
+                        error = msg.error;
+                        done = true;
+                    } else if (msg.done) {
+                        done = true;
+                    }
+                }
+            }
+
+            if (error || !reply.trim()) {
+                failed(error || 'Sorry, something went wrong. Please try again.');
+                return;
+            }
+
+            history.push({ role: 'assistant', content: reply });
+            save();
+        } catch (e) {
+            failed("I couldn't reach the server. Check your connection and try again.");
         } finally {
             busy = false;
             send.disabled = false;
