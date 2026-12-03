@@ -9,6 +9,7 @@ use App\Filament\Resources\Values\Schemas\ValueForm;
 use App\Filament\Resources\Values\Tables\ValuesTable;
 use App\Models\Value;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,11 @@ class ValueResource extends Resource
 {
     protected static ?string $model = Value::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedStar;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+
+    protected static ?int $navigationSort = 5;
 
     public static function form(Schema $schema): Schema
     {

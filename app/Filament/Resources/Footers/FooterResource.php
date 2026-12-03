@@ -9,6 +9,7 @@ use App\Filament\Resources\Footers\Schemas\FooterForm;
 use App\Filament\Resources\Footers\Tables\FootersTable;
 use App\Models\Footer;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,17 @@ class FooterResource extends Resource
 {
     protected static ?string $model = Footer::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBars3BottomLeft;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+
+    protected static ?int $navigationSort = 7;
+
+    protected static ?string $navigationLabel = 'Footer';
+
+    protected static ?string $modelLabel = 'footer entry';
+
+    protected static ?string $pluralModelLabel = 'footer';
 
     public static function form(Schema $schema): Schema
     {

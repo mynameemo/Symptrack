@@ -9,6 +9,7 @@ use App\Filament\Resources\Carousels\Schemas\CarouselForm;
 use App\Filament\Resources\Carousels\Tables\CarouselsTable;
 use App\Models\Carousel;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,17 @@ class CarouselResource extends Resource
 {
     protected static ?string $model = Carousel::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+
+    protected static ?int $navigationSort = 2;
+
+    protected static ?string $navigationLabel = 'Hero Carousel';
+
+    protected static ?string $modelLabel = 'carousel slide';
+
+    protected static ?string $pluralModelLabel = 'hero carousel';
 
     public static function form(Schema $schema): Schema
     {

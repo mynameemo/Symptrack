@@ -9,6 +9,7 @@ use App\Filament\Resources\MedicalConditions\Schemas\MedicalConditionForm;
 use App\Filament\Resources\MedicalConditions\Tables\MedicalConditionsTable;
 use App\Models\MedicalCondition;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,11 @@ class MedicalConditionResource extends Resource
 {
     protected static ?string $model = MedicalCondition::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldExclamation;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Health Library';
+
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'name';
 

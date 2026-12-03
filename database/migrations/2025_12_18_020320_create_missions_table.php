@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('missions', function (Blueprint $table) {
             $table->id();
-            $table->longText('mission_image')->default('Image.jpeg');
+            $table->string('mission_image')->default('Image.jpeg');
             $table->string('mission_title')->nullable();
             $table->longText('mission_description')->nullable();
             $table->timestamps();

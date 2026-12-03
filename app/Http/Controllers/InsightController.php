@@ -41,7 +41,7 @@ class InsightController extends Controller
         $response = Http::timeout(40)->withHeaders([
             'x-goog-api-key' => config('services.gemini.key'),
             'Content-Type' => 'application/json',
-        ])->post('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent', [
+        ])->post('https://generativelanguage.googleapis.com/v1beta/models/' . config('services.gemini.model') . ':generateContent', [
             'contents' => [[
                 'parts' => [['text' => $prompt]],
             ]],

@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('abouts', function (Blueprint $table) {
             $table->id();
-            $table->longText('about_image')->default('our_story.jpeg');
+            $table->string('about_image')->default('our_story.jpeg');
             $table->string('about_title')->nullable();
             $table->longText('about_description')->nullable();
             $table->timestamps();

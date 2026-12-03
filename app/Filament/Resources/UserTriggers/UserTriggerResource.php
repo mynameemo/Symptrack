@@ -9,6 +9,7 @@ use App\Filament\Resources\UserTriggers\Schemas\UserTriggerForm;
 use App\Filament\Resources\UserTriggers\Tables\UserTriggersTable;
 use App\Models\UserTrigger;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,17 @@ class UserTriggerResource extends Resource
 {
     protected static ?string $model = UserTrigger::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFire;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Health Tracking';
+
+    protected static ?int $navigationSort = 3;
+
+    protected static ?string $navigationLabel = 'User Triggers';
+
+    protected static ?string $modelLabel = 'user trigger';
+
+    protected static ?string $pluralModelLabel = 'user triggers';
 
     protected static ?string $recordTitleAttribute = 'name';
 

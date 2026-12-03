@@ -9,6 +9,7 @@ use App\Filament\Resources\UserSymptomMedicines\Schemas\UserSymptomMedicineForm;
 use App\Filament\Resources\UserSymptomMedicines\Tables\UserSymptomMedicinesTable;
 use App\Models\UserSymptomMedicine;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,17 @@ class UserSymptomMedicineResource extends Resource
 {
     protected static ?string $model = UserSymptomMedicine::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEyeDropper;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Health Tracking';
+
+    protected static ?int $navigationSort = 4;
+
+    protected static ?string $navigationLabel = 'Symptom Medications';
+
+    protected static ?string $modelLabel = 'symptom medication';
+
+    protected static ?string $pluralModelLabel = 'symptom medications';
 
     protected static ?string $recordTitleAttribute = 'id';
 

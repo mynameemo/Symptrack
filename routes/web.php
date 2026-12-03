@@ -73,4 +73,9 @@ Route::delete('/user-data/{userData}', [App\Http\Controllers\SymptomController::
 
 Route::middleware('auth')->group(function () {
     Route::get('/insights', [InsightController::class, 'getInsight']);
-});    
+});
+
+// Website help assistant (public; rate limited: 100 questions/day site-wide, plus per-visitor limits).
+Route::post('/assistant/chat', [App\Http\Controllers\AssistantController::class, 'chat'])
+    ->middleware('throttle:assistant')
+    ->name('assistant.chat');    

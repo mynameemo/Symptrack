@@ -9,6 +9,7 @@ use App\Filament\Resources\Abouts\Schemas\AboutForm;
 use App\Filament\Resources\Abouts\Tables\AboutsTable;
 use App\Models\About;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,17 @@ class AboutResource extends Resource
 {
     protected static ?string $model = About::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedInformationCircle;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+
+    protected static ?int $navigationSort = 3;
+
+    protected static ?string $navigationLabel = 'About';
+
+    protected static ?string $modelLabel = 'about entry';
+
+    protected static ?string $pluralModelLabel = 'about';
 
     protected static ?string $recordTitleAttribute = 'name';
 

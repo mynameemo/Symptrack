@@ -9,6 +9,7 @@ use App\Filament\Resources\MentalHealthConditions\Schemas\MentalHealthConditionF
 use App\Filament\Resources\MentalHealthConditions\Tables\MentalHealthConditionsTable;
 use App\Models\MentalHealthCondition;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,11 @@ class MentalHealthConditionResource extends Resource
 {
     protected static ?string $model = MentalHealthCondition::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLightBulb;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Health Library';
+
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $recordTitleAttribute = 'name';
 

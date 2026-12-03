@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('gender');
             $table->longText('address');
             $table->string('password');
-            $table->longText('profileImage')-> default('my_profile.png');
+            $table->string('profileImage')->default('my_profile.png'); // string, not text: MySQL 8 / TiDB reject defaults on TEXT columns
             $table->rememberToken();
             $table->timestamps();
         });

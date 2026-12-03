@@ -1,10 +1,8 @@
 @extends('layouts.frontend')
 @section('content')
 
-<body>
-
     <!-- Hero -->
-    <section class="hero-below-nav">
+    <section class="hero-below-nav faq-hero">
         <div class="container">
             <div class="col-lg-8 mx-auto text-center">
                 <div class="hero-badge"><i class="bi bi-question-circle me-1"></i> Help Centre</div>
@@ -19,6 +17,11 @@
     </section>
 
     <style>
+        /* Hero: shorter than the site-wide hero, with light text on the dark teal background */
+        .faq-hero { min-height: 52vh; }
+        .faq-hero h1 { color: #fff; }
+        .faq-hero .lead { color: rgba(255,255,255,.82); }
+
         /* Search */
         .faq-search-wrap { position: relative; max-width: 480px; }
         .faq-search-icon { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--teal); font-size: 1.05rem; }
@@ -69,6 +72,8 @@
             padding: 0 1.4rem;
         }
         .faq-answer-inner { padding-bottom: 1.2rem; color: var(--muted); font-size: .92rem; line-height: 1.7; }
+        .faq-answer-inner a { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+        .faq-answer-inner strong { color: var(--ink); }
         .faq-item.open .faq-answer { max-height: 400px; }
 
         /* No results */
@@ -81,7 +86,7 @@
             border-radius: 22px; padding: 3rem 2rem; text-align: center;
             margin-top: 3rem; color: #fff;
         }
-        .faq-cta h3 { font-family: 'DM Serif Display', serif; margin-bottom: .6rem; }
+        .faq-cta h3 { font-family: 'DM Serif Display', serif; margin-bottom: .6rem; color: #fff; }
         .faq-cta p  { color: rgba(255,255,255,.8); margin-bottom: 1.5rem; }
         .faq-cta .btn-cta {
             background: var(--gold); color: #fff; border: none;
@@ -111,36 +116,46 @@
 
                         <div class="faq-item">
                             <div class="faq-question">
+                                <h5>What is SympTrack?</h5>
+                                <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">SympTrack is a free web app for keeping a record of how you feel. You can log symptoms with their severity, duration, triggers and any medication you took, look back over your history, and get an AI summary of patterns in your recent entries.</div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
                                 <h5>How do I create an account?</h5>
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">Click <strong>Get Started</strong> in the top navigation. You'll need to provide your name, email address and a password. Once submitted you'll receive a verification email to activate your account.</div>
+                                <div class="faq-answer-inner">Click <strong>Get Started</strong> in the top navigation and fill in your name, email, phone number, gender, address and a password (at least 8 characters). You can also add any medical or mental health conditions you have, which is optional. You're signed in as soon as you register.</div>
                             </div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question">
-                                <h5>Is there a mobile app available?</h5>
+                                <h5>Does SympTrack cost anything?</h5>
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">SympTrack is available as a progressive web app (PWA) that works on both iOS and Android — add it to your home screen for easy access. Native mobile apps are coming soon.</div>
+                                <div class="faq-answer-inner">No. SympTrack is free to use, and there are no paid plans.</div>
                             </div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question">
-                                <h5>How much does SympTrack cost?</h5>
+                                <h5>Is there a mobile app?</h5>
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">SympTrack offers a free basic plan with all essential features. Premium plans with advanced analytics start at $9.99/month.</div>
+                                <div class="faq-answer-inner">Not a separate app. SympTrack is a website that works in the browser on your phone, tablet or computer, so there's nothing to install.</div>
                             </div>
                         </div>
 
                         <!-- Account Management -->
-                        <div class="faq-category" data-category><i class="bi bi-person-gear"></i> Account Management</div>
+                        <div class="faq-category" data-category><i class="bi bi-person-gear"></i> Your Account</div>
 
                         <div class="faq-item">
                             <div class="faq-question">
@@ -148,65 +163,75 @@
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">Click <strong>Forgot Password</strong> on the login page. Enter your email and we'll send a reset link. Check your spam folder if the email doesn't arrive within a few minutes.</div>
+                                <div class="faq-answer-inner">On the <a href="/login">login page</a>, click <strong>Forgot password?</strong> and enter your email address. We'll email you a link to choose a new password. If it doesn't arrive within a few minutes, check your spam folder.</div>
                             </div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question">
-                                <h5>How do I update my profile information?</h5>
+                                <h5>How do I update my profile?</h5>
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">Log in, click your profile icon in the top right and select <strong>Account Settings</strong>. From there you can update personal info, change your password and manage notification preferences.</div>
+                                <div class="faq-answer-inner">Log in and open <a href="/myProfile">My Profile</a>. There you can update your name, email, phone number, gender and address, change your password and upload a profile photo.</div>
                             </div>
                         </div>
 
-                        <!-- Features -->
-                        <div class="faq-category" data-category><i class="bi bi-stars"></i> Features</div>
+                        <!-- Tracking -->
+                        <div class="faq-category" data-category><i class="bi bi-activity"></i> Tracking Symptoms</div>
 
                         <div class="faq-item">
                             <div class="faq-question">
-                                <h5>How do I track my symptoms?</h5>
+                                <h5>How do I log a symptom?</h5>
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">Log in and click <strong>Add Symptom</strong>. Select or type the symptom name, rate its severity (1–10), add notes or triggers, and save. All entries appear in your <strong>Symptom History</strong>.</div>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <div class="faq-question">
-                                <h5>Can I export my health data?</h5>
-                                <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
-                            </div>
-                            <div class="faq-answer">
-                                <div class="faq-answer-inner">Yes. Go to <strong>Settings → Export Data</strong> and choose CSV or PDF. The export includes all your symptom records, notes, and any other health data you've entered.</div>
+                                <div class="faq-answer-inner">Log in, open the <strong>Dashboard</strong> menu and choose <a href="/add_symptom">Add Symptom</a>. Enter the symptom, when it happened, how severe it was (1–10) and how long it lasted. You can also add a trigger, any medication and dosage you took, and notes. Then save.</div>
                             </div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question">
-                                <h5>Is there a way to set reminders?</h5>
+                                <h5>Where can I see my past entries?</h5>
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">Go to the <strong>Reminders</strong> section and click <strong>Add Reminder</strong>. Customise the frequency, time and type. You can set medication reminders, symptom check-ins and more.</div>
+                                <div class="faq-answer-inner">Open the <strong>Dashboard</strong> menu and choose <a href="/symptom_history">Symptom History</a>. All your entries are listed there, and you can delete any you no longer want.</div>
                             </div>
                         </div>
-
-                        <!-- Privacy & Security -->
-                        <div class="faq-category" data-category><i class="bi bi-shield-lock"></i> Privacy & Security</div>
 
                         <div class="faq-item">
                             <div class="faq-question">
-                                <h5>Is my health data secure?</h5>
+                                <h5>What are AI Insights?</h5>
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">Absolutely. All data is encrypted in transit and at rest using industry-standard protocols. We comply with HIPAA and GDPR.</div>
+                                <div class="faq-answer-inner">On your <a href="/dashboard">Dashboard</a>, click <strong>Generate</strong> in the AI Insights card for a short summary of patterns in your 20 most recent entries. To create it, those entries and the conditions on your profile are sent to Google's Gemini AI service, and only when you click Generate. Insights are not a diagnosis, so always talk to a doctor about what you notice.</div>
                             </div>
                         </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h5>Can I export my data or set reminders?</h5>
+                                <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Not yet. Exporting and reminders aren't available at the moment. You can see all of your entries in <a href="/symptom_history">Symptom History</a>.</div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h5>What can the chat assistant help with?</h5>
+                                <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">The chat button in the bottom-left corner answers questions about SympTrack and how to use the site. Your questions are sent to Google's Gemini AI service to write the answers. It can't see your account or your symptom entries, and it can't give medical advice. Please don't type personal health details into it.</div>
+                            </div>
+                        </div>
+
+                        <!-- Privacy & Safety -->
+                        <div class="faq-category" data-category><i class="bi bi-shield-lock"></i> Privacy &amp; Safety</div>
 
                         <div class="faq-item">
                             <div class="faq-question">
@@ -214,7 +239,27 @@
                                 <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
                             </div>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">Your data is private by default. You can optionally share with healthcare providers or caregivers via <strong>Sharing Settings</strong>. We never sell or share your personal health data without your explicit consent.</div>
+                                <div class="faq-answer-inner">Your entries are tied to your account, and only you can view them on the site when logged in. SympTrack administrators can access records to run and support the service. We don't sell your data. The only time your entries leave SympTrack is when you click Generate for AI Insights (see above).</div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h5>How is my account protected?</h5>
+                                <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Your password is stored in hashed form, never as plain text, and your health pages are only available after you log in. To stay safe, use a strong password you don't use elsewhere, and log out when you're on a shared device.</div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h5>Is SympTrack medical advice?</h5>
+                                <span class="faq-chevron"><i class="bi bi-chevron-down"></i></span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">No. SympTrack helps you keep a record to share with your doctor. It doesn't diagnose or treat anything. <strong>In an emergency, call 999 or 112, or go to the nearest hospital.</strong></div>
                             </div>
                         </div>
 
@@ -232,7 +277,7 @@
         </div>
     </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {{-- Bootstrap JS is already loaded by layouts/frontend; loading it twice breaks the nav dropdowns. --}}
     <script>
         // Accordion
         document.querySelectorAll('.faq-question').forEach(q => {
@@ -280,7 +325,5 @@
             if (l.href === location.href) l.classList.add('active');
         });
     </script>
-</body>
-</html>
 
 @endsection

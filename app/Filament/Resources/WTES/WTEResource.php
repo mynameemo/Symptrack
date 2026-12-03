@@ -9,6 +9,7 @@ use App\Filament\Resources\WTES\Schemas\WTEForm;
 use App\Filament\Resources\WTES\Tables\WTESTable;
 use App\Models\WTE;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,17 @@ class WTEResource extends Resource
 {
     protected static ?string $model = WTE::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedListBullet;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Website Content';
+
+    protected static ?int $navigationSort = 6;
+
+    protected static ?string $navigationLabel = 'What to Expect';
+
+    protected static ?string $modelLabel = 'what-to-expect item';
+
+    protected static ?string $pluralModelLabel = 'what to expect';
 
     public static function form(Schema $schema): Schema
     {

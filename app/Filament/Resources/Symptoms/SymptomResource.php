@@ -9,6 +9,7 @@ use App\Filament\Resources\Symptoms\Schemas\SymptomForm;
 use App\Filament\Resources\Symptoms\Tables\SymptomsTable;
 use App\Models\Symptom;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,11 @@ class SymptomResource extends Resource
 {
     protected static ?string $model = Symptom::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHeart;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Health Library';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'name';
 

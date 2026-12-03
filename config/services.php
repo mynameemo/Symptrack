@@ -37,5 +37,13 @@ return [
 
     'gemini' => [
     'key' => env('GEMINI_API_KEY'),
+    // Model used by the website help assistant: fast, cheap, and available on the free tier.
+    'model' => env('GEMINI_ASSISTANT_MODEL', 'gemini-3.5-flash-lite'),
+    // Tried in order when the main model is overloaded (503), out of free quota (429) or times out.
+    // "latest" currently points at the same Flash-Lite model, so this acts as one retry.
+    'fallback_models' => array_filter(array_map('trim', explode(',', env(
+        'GEMINI_ASSISTANT_FALLBACKS',
+        'gemini-flash-lite-latest'
+    )))),
 ],
 ];
