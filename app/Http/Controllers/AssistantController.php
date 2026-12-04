@@ -116,6 +116,10 @@ class AssistantController extends Controller
                 flush();
             };
 
+            // Safari waits for ~1 KB before handing streamed data to the page, so open with padding
+            // (the chat ignores this line) to make answers appear word by word there too.
+            $emit(['p' => str_repeat(' ', 1024)]);
+
             $buffer = '';
             $wroteText = false;
 
